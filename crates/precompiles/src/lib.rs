@@ -1,0 +1,1 @@
+//!Rollup-native precompiles.

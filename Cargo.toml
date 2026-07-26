@@ -1,0 +1,40 @@
+[workspace]
+members = [
+  "bin/data-rollup",
+  "crates/chainspec",
+  "crates/contracts",
+  "crates/evm",
+  "crates/l1",
+  "crates/node",
+  "crates/p2p",
+  "crates/payload",
+  "crates/precompiles",
+  "crates/primitives",
+  "crates/rpc",
+  "crates/sequencer",
+]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95.0"
+license = "MIT"
+publish = false
+
+[workspace.lints]
+
+[workspace.lints.clippy]
+dbg-macro = "warn"
+manual-string-new = "warn"
+redundant-clone = "warn"
+uninlined-format-args = "warn"
+use-self = "warn"
+
+[workspace.lints.rust]
+rust-2018-idioms = "warn"
+unreachable-pub = "warn"
+unused-must-use = "warn"
+
+[workspace.lints.rustdoc]
+all = "warn"
