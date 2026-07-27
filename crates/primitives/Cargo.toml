@@ -11,3 +11,9 @@ publish.workspace = true
 workspace = true
 
 [dependencies]
+alloy-primitives = { workspace = true }
+
+[features]
+default = ["std", "serde"]
+std = ["alloy-primitives/std"]
+serde = ["alloy-primitives/serde"]

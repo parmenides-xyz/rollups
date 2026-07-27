@@ -38,3 +38,6 @@ unused-must-use = "warn"
 
 [workspace.lints.rustdoc]
 all = "warn"
+
+[workspace.dependencies]
+alloy-primitives = { version = "1.6.0", default-features = false }
