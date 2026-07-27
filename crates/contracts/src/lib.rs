@@ -1,14 +1,4 @@
 //! ABI bindings for the Data Rollup protocol contracts.
-//!
-//! These bindings cover the contracts the sequencer interacts with across both layers:
-//!
-//! - **RollupPortal** — deployed on Data L1. Escrows gas tokens, manages the deposit queue,
-//!   accepts batch proofs, and processes withdrawals back to L1 recipients.
-//! - **RollupOutbox** — deployed on the Rollup L2. Collects user withdrawal requests, builds
-//!   withdrawal hash chains, and exposes `LastBatch` state for proof generation.
-//! - **RollupInbox**, **DataState**, **RollupTxContext** — Rollup L2 predeploys.
-//! - **RollupFactory** — native factory precompile on Data L1.
-//! - **SwapAndDepositRouter** — deployed on Data L1.
 
 #![cfg_attr(not(feature = "std"), no_std)]
 #![cfg_attr(docsrs, feature(doc_cfg))]

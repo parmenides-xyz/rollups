@@ -1,6 +1,6 @@
 //! `RollupOutbox` — deployed on rollup.
 pub use IRollupOutbox::{
-    IRollupOutboxErrors as RollupOutBox, IRollupOutboxEvents as RollupOutboxEvent, LastBatch,
+    IRollupOutboxErrors as RollupOutboxError, IRollupOutboxEvents as RollupOutboxEvent, LastBatch,
     PendingWithdrawal, StaticCallNotAllowed,
 };
 

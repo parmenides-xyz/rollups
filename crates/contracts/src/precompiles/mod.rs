@@ -1,5 +1,7 @@
 pub mod common;
 pub mod data_state;
+pub mod data_token;
+pub mod data_token_factory;
 pub mod outbox;
 pub mod rollup_config;
 pub mod rollup_factory;
@@ -10,6 +12,8 @@ pub mod swap_and_deposit_router;
 
 pub use common::*;
 pub use data_state::*;
+pub use data_token::*;
+pub use data_token_factory::*;
 pub use outbox::*;
 pub use rollup_config::*;
 pub use rollup_factory::*;
@@ -27,3 +31,10 @@ pub use rollup_primitives::constants::{
     PORTAL_ROLE_SLOT, PORTAL_TOKEN_CONFIGS_SLOT, ROLLUP_CONFIG_ADDRESS, ROLLUP_FEE_MANAGER_ADDRESS,
     ROLLUP_INBOX_ADDRESS, ROLLUP_OUTBOX_ADDRESS, ROLLUP_TOKEN_ADDRESS, ROLLUP_TX_CONTEXT_ADDRESS,
 };
+
+use alloy_primitives::{Address, address};
+
+pub const DATA_USD_ADDRESS: Address = ROLLUP_TOKEN_ADDRESS;
+pub const DEFAULT_FEE_TOKEN: Address = DATA_USD_ADDRESS;
+pub const DATA_TOKEN_FACTORY_ADDRESS: Address =
+    address!("0x20FC000000000000000000000000000000000000");
