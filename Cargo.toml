@@ -9,6 +9,7 @@ members = [
   "crates/p2p",
   "crates/payload",
   "crates/precompiles",
+  "crates/precompiles-macros",
   "crates/primitives",
   "crates/rpc",
   "crates/sequencer",
@@ -40,14 +41,34 @@ unused-must-use = "warn"
 all = "warn"
 
 [workspace.dependencies]
+alloy = { version = "2.1.1", default-features = false }
+alloy-consensus = { version = "1.0.41", default-features = false }
 alloy-primitives = { version = "1.6.0", default-features = false }
 alloy-contract = { version = "2.1.0", default-features = false }
+alloy-evm = { version = "0.37.1", default-features = false }
 alloy-network = { version = "2.1.0", default-features = false }
 alloy-provider = { version = "2.1.0", default-features = false }
+alloy-rlp = { version = "0.3.12", default-features = false }
 alloy-rpc-types-eth = { version = "2.1.0" }
+alloy-signer = { version = "1.0.41", default-features = false }
+alloy-signer-local = { version = "1.0.41", default-features = false }
 alloy-sol-types = { version = "1.6.0", default-features = false }
+bitflags = { version = "2.13.1", default-features = false }
 const-hex = { version = "1.15.0" }
+data-precompiles-macros = { path = "crates/precompiles-macros" }
+derive_more = { version = "2.1.1", default-features = false, features = ["from", "try_into"] }
 futures = "0.3.31"
+hex-literal = "1.0.0"
+k256 = { version = "0.13.4", default-features = false }
+paste = "1.0.15"
+proptest = "1.9.0"
+rand = { version = "0.9.2", default-features = false }
+rand_08 = { package = "rand", version = "0.8.5", default-features = false }
+revm = { version = "41.0.0", default-features = false }
+rollup-chainspec = { path = "crates/chainspec", default-features = false }
 rollup-primitives = { path = "crates/primitives", default-features = false }
+scoped-tls = { version = "1.0.1" }
 serde = { version = "1.0.219", default-features = false, features = ["derive"] }
+sha2 = { version = "0.10.9", default-features = false }
+thiserror = { version = "2.0.19", default-features = false }
 tokio = { version = "1.45.1", features = ["full"] }
