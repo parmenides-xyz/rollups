@@ -50,7 +50,7 @@ crate::sol! {
 }
 
 crate::sol! {
-    /// DataToken token interface providing standard ERC20 functionality with Data-specific extensions.
+    /// DataToken interface providing ERC-20-like functionality with rollup-specific extensions.
     ///
     /// DataToken tokens extend the ERC20 standard with:
     /// - Currency denomination support for real-world asset backing
@@ -152,7 +152,7 @@ impl IDataToken::IDataTokenCalls {
         })
     }
 
-    /// Returns `true` if `input` matches one of the recognized [DataToken payment] selectors:
+    /// Returns `true` if `input` matches one of the recognized DataToken payment selectors:
     /// - `transfer` / `transferWithMemo`
     /// - `transferFrom` / `transferFromWithMemo`
     /// - `approve`
@@ -163,7 +163,6 @@ impl IDataToken::IDataTokenCalls {
     /// - Only validates calldata; the caller must check the DataToken address prefix on `to`.
     /// - Only selector and exact ABI-encoded length match, no decoding (better performance).
     ///
-    /// [DataToken payment]: <https://docs.data.xyz/protocol/data-token/overview#get-predictable-payment-fees>
     pub fn is_payment(input: &[u8]) -> bool {
         fn is_call<C: SolCall>(input: &[u8]) -> bool {
             let Some(encoded_size) = <C::Parameters<'_> as SolType>::ENCODED_SIZE else {

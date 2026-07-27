@@ -1,9 +1,7 @@
-//! [DataToken] token standard — Data's native fungible token implementation.
+//! DataToken is the native fungible-token implementation for DATA rollups.
 //!
-//! Provides ERC-20-like balances, allowances, and transfers with Data extensions:
+//! It provides ERC-20-like balances, allowances, and transfers with rollup-specific extensions:
 //! role-based access control, pausability, supply caps, and EIP-2612 permits.
-//!
-//! [DataToken]: <https://docs.data.xyz/protocol/token>
 
 pub mod dispatch;
 pub mod roles;
@@ -56,7 +54,7 @@ pub fn validate_usd_currency(token: Address) -> Result<()> {
     Ok(())
 }
 
-/// DataToken token contract — the native token standard on Data.
+/// Native fungible-token contract for DATA rollups.
 ///
 /// Implements ERC-20-like functionality (balances, allowances, transfers) with additional
 /// features: role-based access control, pausability, and supply caps.

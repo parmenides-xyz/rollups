@@ -1,6 +1,6 @@
 [package]
 name = "data-rollup-contracts"
-description = "Data Rollup contract bindings and ABI definitions"
+description = "DATA Rollup contract bindings and ABI definitions"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

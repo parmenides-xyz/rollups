@@ -1,7 +1,7 @@
 //! Native `DataState` precompile.
 //!
 //! Replaces the Solidity DataState predeploy at `0x1c00...0000` while
-//! preserving the rollup-facing checkpoint and Data storage read ABI.
+//! preserving the rollup-facing checkpoint and DATA storage read ABI.
 
 use alloc::{format, vec::Vec};
 
@@ -36,7 +36,7 @@ pub struct DataState {
     pub(crate) data_block_number: u64,
 }
 
-/// Storage slot containing the finalized Data block number in Rollup state.
+/// Storage slot containing the finalized DATA block number in Rollup state.
 pub const DATA_BLOCK_NUMBER_SLOT: alloy_primitives::U256 = slots::DATA_BLOCK_NUMBER;
 
 impl DataState {
@@ -55,16 +55,16 @@ impl DataState {
         )
     }
 
-    /// Initializes the predeploy account code and checkpoint from the genesis Data header.
+    /// Initializes the predeploy account code and checkpoint from the genesis DATA header.
     pub fn initialize(&mut self, header_rlp: &[u8]) -> data_precompiles::Result<()> {
         self.__initialize()?;
         let mut cursor = header_rlp;
         let header = Header::decode(&mut cursor).map_err(|err| {
-            DataPrecompileError::Fatal(format!("invalid Data genesis header RLP: {err}"))
+            DataPrecompileError::Fatal(format!("invalid DATA genesis header RLP: {err}"))
         })?;
         if !cursor.is_empty() {
             return Err(DataPrecompileError::Fatal(
-                "invalid Data genesis header RLP: trailing bytes after header".into(),
+                "invalid DATA genesis header RLP: trailing bytes after header".into(),
             ));
         }
         self.write_checkpoint(header_rlp, header.number())?;
@@ -99,13 +99,13 @@ impl DataState {
             .revert_output(Error(message.into()).abi_encode().into()))
     }
 
-    /// Validate and apply a finalized Data checkpoint transition.
+    /// Validate and apply a finalized DATA checkpoint transition.
     ///
     /// IMPORTANT: this operation only enforces local continuity: the decoded block number must
-    /// increment by one and its parent hash must match the previously stored Data hash.
+    /// increment by one and its parent hash must match the previously stored DATA hash.
     ///
     /// Canonicality is a separate proof obligation: the batch proof must bind the imported header
-    /// hash and state root to the canonical settlement anchor and authenticate every Data storage
+    /// hash and state root to the canonical settlement anchor and authenticate every DATA storage
     /// read against that exact root.
     ///
     /// This typed operation is shared by the public `finalizeData` ABI and the native Inbox.
@@ -157,12 +157,12 @@ impl DataState {
             .encode_precompile_result(0, 0, |()| Bytes::new())
     }
 
-    /// Returns the currently finalized Data block number from Rollup state.
+    /// Returns the currently finalized DATA block number from Rollup state.
     pub(crate) fn data_block_number(&mut self) -> data_precompiles::Result<u64> {
         self.data_block_number.read()
     }
 
-    /// Returns the currently finalized Data block hash from Rollup state.
+    /// Returns the currently finalized DATA block hash from Rollup state.
     pub(crate) fn data_block_hash(&mut self) -> data_precompiles::Result<B256> {
         self.data_block_hash.read()
     }
@@ -175,7 +175,7 @@ impl DataState {
     ) -> PrecompileResult {
         if !Self::is_system_caller(sender) {
             return self
-                .revert_string("DataState: only rollup system contracts can read Data state");
+                .revert_string("DataState: only rollup system contracts can read DATA state");
         }
 
         let block_number = match self.data_block_number.read() {
@@ -196,7 +196,7 @@ impl DataState {
     ) -> PrecompileResult {
         if !Self::is_system_caller(sender) {
             return self
-                .revert_string("DataState: only rollup system contracts can read Data state");
+                .revert_string("DataState: only rollup system contracts can read DATA state");
         }
 
         let block_number = match self.data_block_number.read() {

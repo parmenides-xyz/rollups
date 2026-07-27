@@ -1,4 +1,4 @@
-//! EVM storage abstraction layer for Data precompile contracts.
+//! EVM storage abstraction layer for DATA rollup precompile contracts.
 //!
 //! Provides traits and types for reading/writing contract state from EVM storage,
 //! including persistent (SLOAD/SSTORE) and transient (TLOAD/TSTORE) operations.

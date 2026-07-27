@@ -11,7 +11,7 @@ use thiserror::Error;
 
 /// L1 storage access needed by the anchored Rollup database and native precompiles.
 pub trait L1StorageReader: Clone + Send + Sync + 'static {
-    /// Read `account[slot]` at `block_number` on Data L1.
+    /// Read `account[slot]` at `block_number` on DATA L1.
     fn read_l1_storage(
         &self,
         account: Address,
@@ -45,7 +45,7 @@ pub trait L1StorageReader: Clone + Send + Sync + 'static {
 pub struct L1State<P> {
     /// DATA block number selected for the current transaction attempt.
     anchor: Rc<Cell<Option<u64>>>,
-    /// Underlying cache/RPC-backed reader for storage at an explicit Data block number.
+    /// Underlying cache/RPC-backed reader for storage at an explicit DATA block number.
     provider: P,
     /// Rollup portal whose L1 state defines the active sequencer set.
     portal_address: Address,
@@ -135,37 +135,37 @@ impl<P> fmt::Debug for L1State<P> {
     }
 }
 
-/// Failure to read or advance execution-local Data L1 state.
+/// Failure to read or advance execution-local DATA L1 state.
 #[derive(Debug, Clone, PartialEq, Eq, Error)]
 pub enum L1StateError {
     /// The underlying L1 provider could not resolve storage at the requested block.
     #[error(
-        "Data L1 storage unavailable account={account} slot={slot} block={block_number}: {reason}"
+        "DATA L1 storage unavailable account={account} slot={slot} block={block_number}: {reason}"
     )]
     StorageUnavailable {
-        /// Data account whose storage was requested.
+        /// DATA account whose storage was requested.
         account: Address,
         /// Requested storage slot.
         slot: B256,
-        /// Data block number at which storage was requested.
+        /// DATA block number at which storage was requested.
         block_number: u64,
         /// Provider failure diagnostic.
         reason: String,
     },
     /// An L1 read disagreed with the anchor already selected for this transaction.
-    #[error("Data L1 read at anchor {new} conflicts with currently selected anchor {current}")]
+    #[error("DATA L1 read at anchor {new} conflicts with currently selected anchor {current}")]
     AnchorConflict {
         /// Anchor already selected for this transaction.
         current: u64,
         /// Anchor requested by the new read.
         new: u64,
     },
-    /// Data advancement was non-contiguous or happened after an anchor was selected.
-    #[error("cannot advance Data L1 anchor from {from} to {to}")]
+    /// DATA advancement was non-contiguous or happened after an anchor was selected.
+    #[error("cannot advance DATA L1 anchor from {from} to {to}")]
     AdvanceDataConflict {
-        /// Parent Data block number.
+        /// Parent DATA block number.
         from: u64,
-        /// Requested child Data block number.
+        /// Requested child DATA block number.
         to: u64,
     },
 }

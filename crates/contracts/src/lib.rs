@@ -1,4 +1,4 @@
-//! ABI bindings for the Data Rollup protocol contracts.
+//! ABI bindings for the DATA Rollup protocol contracts.
 
 #![cfg_attr(not(feature = "std"), no_std)]
 #![cfg_attr(docsrs, feature(doc_cfg))]

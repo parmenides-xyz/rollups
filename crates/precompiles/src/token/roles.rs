@@ -1,10 +1,8 @@
-//! Role-based [access control] for DataToken tokens.
+//! Role-based access control for DataToken tokens.
 //!
 //! Implements `AccessControl`: each role has an admin role that can grant/revoke it.
 //! [`DEFAULT_ADMIN_ROLE`] is the root admin; [`UNGRANTABLE_ROLE`] is self-administered
 //! and cannot be granted externally.
-//!
-//! [Access control]: <https://docs.data.xyz/protocol/token/overview#role-based-access-control-rbac>
 
 use alloy::primitives::{Address, B256};
 

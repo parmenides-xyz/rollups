@@ -1,4 +1,4 @@
-//! `RollupPortal` — deployed on Data L1.
+//! `RollupPortal` — deployed on DATA L1.
 
 pub use RollupPortal::{
     BlockTransition, DepositQueueTransition, EncryptedDeposit, EncryptedDepositPayload,

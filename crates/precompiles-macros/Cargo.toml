@@ -1,6 +1,6 @@
 [package]
 name = "data-precompiles-macros"
-description = "Procedural macros for Data rollup EVM storage abstractions"
+description = "Procedural macros for DATA rollup EVM storage abstractions"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

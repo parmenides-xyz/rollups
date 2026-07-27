@@ -1,8 +1,9 @@
-//! Shared execution for Rollup-native and upstream DATA precompiles.
+//! Shared execution for DATA rollup precompiles.
 //!
 //! Every Rollup wrapper installs the same EVM-backed [`StorageCtx`], applies Rollup-specific
 //! [`CallRules`], and forwards admitted calls without changing their calldata or caller.
-//! The EVM database decides whether each storage read is local or resolved from L1-anchored state.
+//! Precompile state remains rollup-local; rules that require finalized DATA L1 state consult an
+//! explicit L1-state reader.
 //!
 //! # Call ordering
 //!

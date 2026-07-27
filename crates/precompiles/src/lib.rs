@@ -1,9 +1,8 @@
-//! Rollup-native precompiles and shared execution for DATA precompiles on a Rollup.
+//! Native precompiles and shared execution for DATA rollups.
 //!
-//! All implementations use ordinary EVM storage. The Rollup EVM installs an anchored database below
-//! the revm journal, so DataToken and Rollup fee-manager code transparently observe
-//! finalized DATA policy state. Rollup admission, delegate-call, fixed-gas, and privacy rules remain
-//! outside the forwarded business logic.
+//! Precompile state uses ordinary rollup-local EVM storage. Components that require finalized DATA
+//! L1 portal state read it explicitly through [`L1State`]. Rollup admission, delegate-call,
+//! fixed-gas, and privacy rules remain outside the token implementation.
 //!
 //! This crate is `no_std` compatible so these precompiles can run inside the
 //! SP1 prover guest (RISC-V) as well as in the rollup node.
@@ -18,8 +17,9 @@
 //!
 //! ## Policy/token precompiles
 //!
-//! - **Rollup Inbox** ([`inbox`]) — advances Data state and processes the deposit queue.
-//! - **Rollup DataToken** ([`token_rules`]) — upstream DataToken with rollup call rules.
+//! - **Rollup Inbox** ([`inbox`]) — advances DATA state and processes the deposit queue.
+//! - **Rollup DataToken** ([`token`], [`token_rules`]) — local token execution with rollup call
+//!   rules.
 
 #![cfg_attr(not(feature = "std"), no_std)]
 #![allow(clippy::too_many_arguments)]
@@ -102,7 +102,7 @@ where
     )
 }
 
-/// Creates upstream DataToken execution with rollup rules and adapter-backed L1 policy reads.
+/// Creates local DataToken execution with rollup rules and finalized DATA L1 portal reads.
 pub fn create_token_precompile<P>(
     address: Address,
     env: &RollupPrecompileEnv,
@@ -129,7 +129,7 @@ pub fn create_token_factory_precompile(env: &RollupPrecompileEnv) -> DynPrecompi
     )
 }
 
-/// Trait implemented by all Data precompile contract types.
+/// Trait implemented by DATA rollup precompile contract types.
 pub trait Precompile {
     /// Dispatches an EVM call to this precompile.
     fn call(&mut self, calldata: &[u8], msg_sender: Address) -> PrecompileResult;

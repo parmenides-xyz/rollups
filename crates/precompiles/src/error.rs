@@ -1,4 +1,4 @@
-//! Unified error handling for DATA precompiles.
+//! Unified error handling for DATA rollup precompiles.
 //!
 //! Provides [`DataPrecompileError`] — the top-level error enum — along with an
 //! ABI-selector-based decoder registry for mapping raw revert bytes back to
@@ -24,7 +24,7 @@ use revm::{
     precompile::{PrecompileError, PrecompileHalt, PrecompileOutput, PrecompileResult},
 };
 
-/// Top-level error type for all Data precompile operations
+/// Top-level error type for shared DATA rollup precompile operations.
 #[derive(
     Debug, Clone, PartialEq, Eq, thiserror::Error, derive_more::From, derive_more::TryInto,
 )]
@@ -89,7 +89,7 @@ impl From<JournalLoadError<revm::context::ErasedError>> for DataPrecompileError 
     }
 }
 
-/// Result type alias for Data precompile operations
+/// Result type alias for shared DATA rollup precompile operations.
 pub type Result<T> = std::result::Result<T, DataPrecompileError>;
 
 /// Result type for rollup-native precompile operations.
@@ -97,16 +97,16 @@ pub type RollupResult<T> = core::result::Result<T, RollupPrecompileError>;
 
 /// An error raised while executing a rollup-specific precompile.
 ///
-/// Upstream Data errors retain their original halt/revert/fatal behavior, L1 state failures are
+/// Shared precompile errors retain their original halt/revert/fatal behavior, L1 state failures are
 /// fatal, and protocol-specific errors are returned as ABI-encoded EVM reverts.
 #[derive(
     Debug, Clone, PartialEq, Eq, thiserror::Error, derive_more::From, derive_more::TryInto,
 )]
 pub enum RollupPrecompileError {
-    /// An error originating in the upstream Data precompiles crate.
+    /// An error originating in the shared precompile implementation.
     #[error(transparent)]
     Data(DataPrecompileError),
-    /// A finalized Data L1 read failed or conflicted with the active anchor.
+    /// A finalized DATA L1 read failed or conflicted with the active anchor.
     #[error(transparent)]
     L1State(L1StateError),
     /// Error from the RollupPortal.
@@ -259,7 +259,7 @@ pub fn error_decoder_registry() -> DataPrecompileErrorRegistry {
     registry
 }
 
-/// Global lazily-initialized registry of all Data precompile error decoders.
+/// Global lazily-initialized registry of all DATA precompile error decoders.
 pub static ERROR_REGISTRY: LazyLock<DataPrecompileErrorRegistry> =
     LazyLock::new(error_decoder_registry);
 

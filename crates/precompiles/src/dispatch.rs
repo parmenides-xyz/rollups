@@ -1,4 +1,4 @@
-//! ABI dispatch helpers for Data precompiles.
+//! ABI dispatch helpers for DATA rollup precompiles.
 
 use crate::{
     EncodePrecompileResult, IntoPrecompileResult, Result, error, input_cost, storage::StorageCtx,

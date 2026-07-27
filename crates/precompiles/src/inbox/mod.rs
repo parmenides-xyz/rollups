@@ -92,7 +92,7 @@ impl RollupInbox {
 
         let mut data_state = DataState::new();
 
-        // Step 1: Advance Data state and select the child anchor used by all L1-backed reads.
+        // Step 1: Advance DATA state and select the child anchor used by all L1-backed reads.
         data_state.finalize_checkpoint(l1, call.header)?;
         let data_block_number = data_state.data_block_number()?;
 

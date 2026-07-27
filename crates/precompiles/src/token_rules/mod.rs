@@ -1,12 +1,11 @@
-//! Rollup pre-execution rules for the upstream DATA DataToken precompile.
+//! Rollup pre-execution rules for the local DataToken precompile.
 //!
 //! `DataToken` remains the source of truth for token behavior.
-//! Before forwarding a call to DATA, `DataTokenRules` applies only rollup-specific checks:
+//! Before invoking it, `DataTokenRules` applies only rollup-specific checks:
 //! privacy-gated reads, fixed gas for selected selectors, and bridge mint/burn callers.
 //!
-//! Accepted calldata and callers are forwarded unchanged to DATA. Ordinary token state remains
-//! Rollup-local while the EVM context's database adapter exposes selected values from the finalized
-//! DATA L1 state.
+//! Accepted calldata and callers are passed unchanged to the local implementation. Token state
+//! remains rollup-local, while sequencer authorization reads use finalized DATA L1 portal state.
 
 use alloy_primitives::Address;
 use alloy_sol_types::{SolCall, SolError};
@@ -27,7 +26,7 @@ use crate::{
 /// Fixed gas charged for DataToken transfer and approval selectors on the rollup.
 ///
 /// A constant charge hides storage-dependent execution costs that could reveal whether a recipient
-/// has previously received tokens. This intentionally replaces upstream variable gas pricing.
+/// has previously received tokens. This intentionally replaces storage-dependent gas pricing.
 pub const DATA_TOKEN_FIXED_TRANSFER_GAS: u64 = 100_000;
 
 pub(crate) const DATA_TOKEN_FIXED_GAS_SELECTORS: &[[u8; 4]] = &[
@@ -45,10 +44,10 @@ fn decode_and_check<C: SolCall>(args: &[u8], check: impl FnOnce(C) -> CallCheck)
     }
 }
 
-/// Rollup-specific rules applied before forwarding to upstream `DataToken`.
+/// Rollup-specific rules applied before invoking `DataToken`.
 #[derive(Clone)]
 pub(crate) struct DataTokenRules<P> {
-    /// Execution-local L1 state shared with other Data-backed reads.
+    /// Reader for finalized DATA L1 portal state.
     l1: L1State<P>,
 }
 
@@ -65,7 +64,7 @@ impl<P: L1StorageReader> CallRules for DataTokenRules<P> {
             .then_some(DATA_TOKEN_FIXED_TRANSFER_GAS)
     }
 
-    /// Apply rollup privacy and bridge-path checks before upstream execution.
+    /// Apply rollup privacy and bridge-path checks before token execution.
     fn admit(&self, data: &[u8], caller: Address) -> CallCheck {
         let Some(selector) = selector_from_calldata(data) else {
             return CallCheck::Continue;

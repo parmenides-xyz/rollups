@@ -1,6 +1,4 @@
-//! [DataToken] token factory precompile — deploys new [DataToken] tokens at deterministic addresses.
-//!
-//! [DataToken]: <https://docs.data.xyz/protocol/token>
+//! DataToken factory precompile for deploying tokens at deterministic addresses.
 
 pub mod dispatch;
 
