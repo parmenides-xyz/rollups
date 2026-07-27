@@ -1,4 +1,4 @@
-//! Unified error handling for Data precompiles.
+//! Unified error handling for DATA precompiles.
 //!
 //! Provides [`DataPrecompileError`] — the top-level error enum — along with an
 //! ABI-selector-based decoder registry for mapping raw revert bytes back to

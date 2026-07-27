@@ -1,6 +1,6 @@
 //! Native `RollupInbox` precompile.
 //!
-//! The Inbox advances the Rollup's finalized Data checkpoint and consumes the canonical L1 deposit
+//! The Inbox advances the Rollup's finalized DATA checkpoint and consumes the canonical L1 deposit
 //! queue. The implementation shares one execution-local [`L1State`] with `DataState` and the
 //! Rollup EVM database adapter: `finalizeData` selects the child anchor used by sequencer
 //! admission and every subsequent deposit, policy, and portal read.

@@ -20,9 +20,9 @@ pub trait L1StorageReader: Clone + Send + Sync + 'static {
     ) -> core::result::Result<B256, L1StateError>;
 }
 
-/// Execution-local access to Data L1 storage at a single finalized block number.
+/// Execution-local access to DATA L1 storage at a single finalized block number.
 ///
-/// The **anchor** is the Data L1 block number against which every external storage read in the
+/// The **anchor** is the DATA L1 block number against which every external storage read in the
 /// current transaction attempt must be resolved. It corresponds to the checkpoint maintained in
 /// Rollup state by the native `DataState` precompile. The anchor starts unset and is selected in one
 /// of two ways:
@@ -43,7 +43,7 @@ pub trait L1StorageReader: Clone + Send + Sync + 'static {
 /// each EVM execution context; it must not be shared across independent EVMs.
 #[derive(Clone)]
 pub struct L1State<P> {
-    /// Data block number selected for the current transaction attempt.
+    /// DATA block number selected for the current transaction attempt.
     anchor: Rc<Cell<Option<u64>>>,
     /// Underlying cache/RPC-backed reader for storage at an explicit Data block number.
     provider: P,

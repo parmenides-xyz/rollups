@@ -1,8 +1,8 @@
-//! Rollup-native precompiles and shared execution for Data precompiles on a Rollup.
+//! Rollup-native precompiles and shared execution for DATA precompiles on a Rollup.
 //!
 //! All implementations use ordinary EVM storage. The Rollup EVM installs an anchored database below
 //! the revm journal, so DataToken and Rollup fee-manager code transparently observe
-//! finalized Data policy state. Rollup admission, delegate-call, fixed-gas, and privacy rules remain
+//! finalized DATA policy state. Rollup admission, delegate-call, fixed-gas, and privacy rules remain
 //! outside the forwarded business logic.
 //!
 //! This crate is `no_std` compatible so these precompiles can run inside the

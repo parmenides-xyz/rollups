@@ -1,4 +1,4 @@
-//! Shared execution for Rollup-native and upstream Data precompiles.
+//! Shared execution for Rollup-native and upstream DATA precompiles.
 //!
 //! Every Rollup wrapper installs the same EVM-backed [`StorageCtx`], applies Rollup-specific
 //! [`CallRules`], and forwards admitted calls without changing their calldata or caller.
